@@ -1,0 +1,22 @@
+{
+  "name": "calgarytopmedia.ca",
+  "version": "2027.3.0",
+  "private": true,
+  "description": "Source and build for calgarytopmedia.ca (Calgary Top Media), English and French",
+  "type": "module",
+  "scripts": {
+    "build": "node cgy/build.mjs",
+    "build:docs": "CGY_OUT=docs node cgy/build.mjs",
+    "check": "python3 cgy/check.py dist-cgy",
+    "check:docs": "python3 cgy/check.py docs"
+  },
+  "dependencies": {
+    "sharp": "0.35.6"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
