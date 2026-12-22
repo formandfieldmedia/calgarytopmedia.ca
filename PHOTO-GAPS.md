@@ -102,3 +102,5 @@ To add one: copy the file into `library/`, add its entry to `library.json` with 
 
 - `y15003` (Calgary Tower) is recorded as Unsplash License from a prior source register; re-check its source page before launch.
 - The Drive library's only Calgary skyline photograph (15-001) is CC BY 4.0 and is excluded, because it would need a public credit.
+- `y15004` (downtown Calgary facade) was removed on review: a company logo is visible on a neighbouring building. Calgary now has two location photographs in use (`y15002` downtown under storm clouds, `y15003` Calgary Tower). More Calgary location photography (skyline, Bow River, Stampede Park exteriors without signage) would strengthen the place pages.
+- The well-to-head-office journey has six stages today; a Drilling and completions stage is added as soon as licensed rig photographs arrive.

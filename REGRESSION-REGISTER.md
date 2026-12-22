@@ -24,3 +24,7 @@ Every fault found in a Top Media release, and what now prevents it. Applies to e
 | 18 | Enquiry type missing or out of step between languages | Every service's enquiry type must exist in both languages at the same position | `build.mjs` |
 | 19 | Development repository made public to enable hosting | Repositories stay private; hosting from private repositories only | `DEPLOY.md`, working rule |
 | 20 | Release not reproducible | Fresh clone must rebuild `docs/` byte for byte before a release is reported complete | Release procedure |
+| 21 | A brand mark visible on a neighbouring building slipped through photo review (Calgary `y15004`) | Photo removed and recorded in `library-excluded.json`; every photograph is checked at full size for signage and logos before use | Library review |
+| 22 | Layout shift from showcase emphasis that changed font sizes (CLS 0.107 on the Calgary homepage) | Emphasis by opacity, colour and transform only; CLS measured on every template page while scrolling, limit 0.1 | `qa/templates.mjs`, `cgy.css` |
+| 23 | A new city site that reads as a copy of another (Calgary built on Vancouver's compositions) | Each brand gets its own signature layer (hero, journey and page compositions); the checker requires Calgary's hero composition | `check.py`, design review |
+| 24 | Low-contrast secondary text on light sections | axe colour-contrast check at 390 and 1440 px on every template page | `qa/templates.mjs` |

@@ -8,10 +8,10 @@ This is the complete project for calgarytopmedia.ca: source code, photographs, f
 
 | Folder or file | Contents |
 | --- | --- |
-| `docs/` | The finished website, ready to deploy: 238 indexable pages (119 English, 119 French), 241 HTML files and 287 photographs in AVIF and WebP. Framework 2027.3, release of 22 December 2026. Not yet published. |
+| `docs/` | The finished website, ready to deploy: 238 indexable pages (119 English, 119 French), 241 HTML files and 286 photographs in AVIF and WebP. Framework 2027.3 with the Calgary signature design layer, release of 22 December 2026. Not yet published. |
 | `cgy/` | Build script, English and French page content, styles and scripts, the commercial priority framework, the checker and the photo tools |
 | `src/` | Shared design system (`assets/site.css`, `assets/site.js`, `assets/cloud.js`) and fonts (Inter subset, IBM Plex Mono 500) |
-| `library/` | The 287 original photographs used by the site. English descriptions and the private source register are in `library.json`, French descriptions in `library-fr.json`. |
+| `library/` | The 286 original photographs used by the site. English descriptions and the private source register are in `library.json`, French descriptions in `library-fr.json`. |
 | `qa/` | The browser test scripts used for this release (see `qa/README.md`) |
 | `package.json`, `package-lock.json` | Pinned dependencies: sharp 0.35.6 and esbuild 0.28.2 |
 | `.env.example` | Build settings. No secret is needed. |
@@ -65,11 +65,25 @@ CGY_FORM_ENDPOINT=https://<form service endpoint> npm run build:docs
 
 The homepage runs in the same order: advertising, video production and formats, oilfield / oil and gas / energy, construction, engineering, data centres, industry, corporate and financial, then capabilities, industries, coverage, programs and process. Engineering is a standalone category. The site states that the company is a media production company, not an engineering firm, and makes no reference to engineering registration or licensing.
 
+## Calgary signature design layer
+
+Calgary shares the network's design DNA (black, white and #FF0000, Inter and IBM Plex Mono, monochrome photography, the red-dot cursor) but not its compositions. Its own components, in `cgy/build.mjs`, `cgy/cgy.css` and `cgy/cgy.js`:
+
+- **Head office ↔ field hero** (`.cgh`): a film viewfinder over downtown Calgary and an Alberta field photograph, with a draggable divider (a range control, so it works by keyboard), live 24 fps timecode and a Mountain Time data rail.
+- **Well to head office** (`.wj`): six stages from fabrication to head office; on large screens vertical scroll drives a horizontal journey with a red progress rail, elsewhere it is a swipe carousel. Focus moves the page to the stage that holds it.
+- **Detail study** (`.dst`): a 2.5× viewfinder loupe over construction photography (pointer, touch drag or arrow keys), with three study photographs.
+- **Data centre plate** (`.fsx`): full-screen photograph that scales in, with technical grid lines that draw in.
+- **Layered industrial composition** (`.lyr`) with depth parallax.
+- **Cinematic page hero** (`.dv-k`) on every service, industry, place and coverage page: full-bleed plate, viewfinder corners and a data rail (number, category, approximate coordinates for single places, Mountain Time).
+- **Coverage map** with a schematic Alberta inset; cross-document page transitions where browsers support them.
+
+All motion uses transforms, clip-path, opacity and custom properties, stops under `prefers-reduced-motion`, and keeps layout shift near zero (0.007 at most on the tested pages). Coordinates are rounded city or place centres marked "≈"; no site, permit or project data is invented.
+
 ## Photographs
 
 The build renders the photographs in black and white, in AVIF and WebP at several widths, within the framework's byte ceilings. Each page draws its own set. A photograph is placed only on pages of its own subject (or a related subject the framework allows). The flagship oilfield and oil and gas pages always carry photographs; the checker fails if one has fewer than three.
 
-**Licensing (private).** The site uses 287 photographs: Unsplash License 163 (one, `y15003`, recorded from a prior source register with a note to re-verify the current terms), CC0 90, Pexels License 25 and public domain 9. None requires a credit, so the site shows no photo credits and no photography disclaimers. Every source is in `library.json`. Photographs with CC BY or other attribution licences are excluded. Faces without a release, brand marks, other cities' landmarks and aerial views were excluded during review.
+**Licensing (private).** The site uses 286 photographs: Unsplash License 162 (one, `y15003`, recorded from a prior source register with a note to re-verify the current terms), CC0 90, Pexels License 25 and public domain 9. `library-excluded.json` lists photographs removed after review and why. None requires a credit, so the site shows no photo credits and no photography disclaimers. Every source is in `library.json`. Photographs with CC BY or other attribution licences are excluded. Faces without a release, brand marks, other cities' landmarks and aerial views were excluded during review.
 
 **Still missing before public launch:** pumpjacks, drilling rigs and well sites. The Drive library has none, and the source register's hosts could not be reached from the build environment. The exact assets are listed in `PHOTO-GAPS.md`.
 

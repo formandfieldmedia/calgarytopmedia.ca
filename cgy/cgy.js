@@ -117,6 +117,8 @@
   const fr = de.lang.startsWith('fr');
   const read = (t) => {
     if (!t || !t.closest) return set('');
+    if (t.closest('.cgh-rl')) return set('drag', fr ? '← Glisser →' : '← Drag →');
+    if (t.closest('.dst-s')) return set('hide');
     if (t.closest('input, textarea, select, [contenteditable], label')) return set('hide');
     const ex = t.closest('[data-cur]'); if (ex && !t.closest('a, button')) return set('photo', ex.dataset.cur);
     if (t.closest('.lbx-x, [data-close], .lbx button[aria-label*="lose"], .lbx button[aria-label*="erm"]')) return set('close');
@@ -142,7 +144,7 @@
   // Brand alignment: near the red point of the wordmark the dot settles onto it.
   const lr = d.querySelector('.hd .lg-r, .lg-r');
   // Magnetic elements: individual translate property, so existing transforms are untouched.
-  const MAG = '.bt, .hd-m, .sqn-b, .adx-c button, .fmx-c button, .hh-sv a, .chp a, .ar';
+  const MAG = '.bt, .hd-m, .sqn-b, .adx-c button, .fmx-c button, .hh-sv a, .cgh-sv a, .dst-b button, .chp a, .ar';
   let mag = null;
   d.addEventListener('pointerover', (e) => { const el = e.target.closest && e.target.closest(MAG); if (el !== mag) { if (mag) mag.style.translate = ''; mag = el; } });
   const loop = (now) => {
@@ -401,4 +403,100 @@
     step(t); } }).observe(d.body, { subtree: true, attributes: true, attributeFilter: ['class'] });
   // after the page has loaded, the slide after each current one is fetched in the background
   addEventListener('load', () => setTimeout(() => d.querySelectorAll('.adx-s figure.on, .vs-s figure.on, .tx-s figure.on, .tx-l li.on').forEach(step), 1200));
+})();
+
+// ═══ Calgary signature layer: head office ↔ field hero, well-to-head-office journey, detail study,
+// layered and full-screen plates, data-rail clock. Every interaction works by keyboard and touch;
+// motion is skipped under prefers-reduced-motion. Transforms, clip-path and custom properties only.
+(() => {
+  const d = document, de = d.documentElement, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  // Mountain Time clock in the data rails, and the hero timecode (24 frames a second since the page opened).
+  const clocks = [...d.querySelectorAll('[data-clock]')], tc = d.querySelector('[data-tc]');
+  if (clocks.length) {
+    const f = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Edmonton', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' });
+    const tick = () => { const s = f.format(new Date()); clocks.forEach((c) => { c.textContent = (c.dataset.l || 'MT') + ' ' + s; }); };
+    tick(); setInterval(tick, 1000);
+  }
+  if (tc && !still) { const t0 = performance.now(); const p2 = (n) => String(n).padStart(2, '0'); const run = (now) => { const fr = Math.floor((now - t0) / (1000 / 24)); tc.textContent = `${p2(Math.floor(fr / 86400))}:${p2(Math.floor(fr / 1440) % 60)}:${p2(Math.floor(fr / 24) % 60)}:${p2(fr % 24)}`; if (!d.hidden) requestAnimationFrame(run); else setTimeout(() => requestAnimationFrame(run), 500); }; requestAnimationFrame(run); }
+
+  // Hero: drag the divider (or use the arrow keys on the range control) to move between head office and field.
+  const hs = d.querySelector('[data-cgh]');
+  if (hs) {
+    const r = hs.querySelector('.cgh-r'), la = hs.querySelector('.cgh-la'), lb = hs.querySelector('.cgh-lb');
+    const set = (v) => { hs.style.setProperty('--p', v); la.style.opacity = v < 18 ? 0 : 1; lb.style.opacity = v > 82 ? 0 : 1; };
+    r.addEventListener('input', () => set(+r.value));
+    if (still) { const v0 = innerWidth >= 900 ? 64 : 50; r.value = v0; set(v0); }
+    r.addEventListener('pointerdown', () => hs.classList.add('drag')); addEventListener('pointerup', () => hs.classList.remove('drag'));
+    if (!still) { // opening move: the head office fills the frame, then the field slides in
+      const t0 = performance.now(), from = 100, to = innerWidth >= 900 ? 64 : 50, dur = 1700; set(from);
+      const ease = (x) => 1 - Math.pow(1 - x, 4);
+      const step = (now) => { const k = clamp((now - t0 - 450) / dur, 0, 1); const v = from + (to - from) * ease(k); set(v); r.value = Math.round(v); if (k < 1) requestAnimationFrame(step); };
+      requestAnimationFrame(step);
+    }
+  }
+
+  // Sections reveal their headline when they enter the viewport.
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: 0.18 });
+  d.querySelectorAll('.wj, .dst, .fsx, .lyr').forEach((el) => io.observe(el));
+
+  // Well to head office: a horizontal journey driven by vertical scroll on large screens with a fine pointer;
+  // a native swipe carousel elsewhere. The rail and red dot follow progress.
+  const wj = d.querySelector('.wj');
+  if (wj) {
+    const l = wj.querySelector('.wj-l'), items = [...l.children], pin = wj.querySelector('.wj-pin');
+    const mq = matchMedia('(min-width: 900px)'), coarse = matchMedia('(pointer: coarse)');
+    let on = false, span = 0, max = 0, tk = false;
+    const mark = (p) => { wj.style.setProperty('--wp', p.toFixed(4)); const k = Math.round(p * (items.length - 1)); items.forEach((it, i) => it.classList.toggle('on', i === k)); };
+    const measure = () => { if (!on) return; max = Math.max(0, l.scrollWidth - pin.clientWidth); span = wj.offsetHeight - innerHeight; };
+    const run = () => { tk = false; if (on) { const r = wj.getBoundingClientRect(); const p = clamp(-r.top / Math.max(1, span), 0, 1); l.style.setProperty('--wx', (p * max).toFixed(1)); mark(p); } else { const m = l.scrollWidth - l.clientWidth; mark(m > 0 ? l.scrollLeft / m : 0); } };
+    const mode = () => { on = mq.matches && !coarse.matches && !still; wj.classList.toggle('wj-on', on); wj.style.setProperty('--wn', items.length); l.style.removeProperty('--wx'); measure(); run(); };
+    addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true });
+    l.addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true });
+    addEventListener('resize', () => { measure(); run(); });
+    mq.addEventListener('change', mode);
+    // keyboard: focusing a stage scrolls the page to it, so focus never lands off screen
+    l.addEventListener('focusin', (e) => { if (!on) return; const i = items.findIndex((it) => it.contains(e.target)); if (i < 0) return; const top = wj.getBoundingClientRect().top + scrollY + span * (i / (items.length - 1)); scrollTo({ top, behavior: 'auto' }); });
+    mode();
+  }
+
+  // Detail study: a viewfinder magnifies the photograph 2.5×; arrow keys move it; the buttons change the study.
+  const ds = d.querySelector('[data-dst]');
+  if (ds) {
+    const v = ds.querySelector('.dst-v'), z = v.querySelector('.dst-z'), xy = v.querySelector('[data-xy]'), figs = [...ds.querySelectorAll('.dst-f')], bts = [...ds.parentNode.querySelectorAll('.dst-b button')];
+    const Z = 2.5; let vx = 0.5, vy = 0.5, cur = 0;
+    const load = (f) => f.querySelectorAll('[data-srcset],[data-src]').forEach((e) => { if (e.dataset.srcset) { e.srcset = e.dataset.srcset; e.removeAttribute('data-srcset'); } if (e.dataset.src) { e.src = e.dataset.src; e.removeAttribute('data-src'); } });
+    const draw = () => {
+      const img = figs[cur].querySelector('img'); const W = ds.clientWidth, H = ds.clientHeight, lw = v.offsetWidth;
+      vx = clamp(vx, lw / 2 / W, 1 - lw / 2 / W); vy = clamp(vy, lw / 2 / H, 1 - lw / 2 / H);
+      ds.style.setProperty('--vx', vx.toFixed(4)); ds.style.setProperty('--vy', vy.toFixed(4)); v.style.setProperty('--vx', vx.toFixed(4)); v.style.setProperty('--vy', vy.toFixed(4));
+      xy.textContent = `X ${vx.toFixed(2)} · Y ${vy.toFixed(2)}`;
+      if (!img || !img.naturalWidth) return;
+      const sc = Math.max(W / img.naturalWidth, H / img.naturalHeight), iw = img.naturalWidth * sc, ih = img.naturalHeight * sc, ox = (W - iw) / 2, oy = (H - ih) / 2;
+      z.style.backgroundImage = `url("${img.currentSrc || img.src}")`; z.style.backgroundSize = `${(iw * Z).toFixed(0)}px ${(ih * Z).toFixed(0)}px`;
+      z.style.backgroundPosition = `${(-((vx * W - ox) * Z - lw / 2)).toFixed(1)}px ${(-((vy * H - oy) * Z - lw / 2)).toFixed(1)}px`;
+    };
+    const at = (e) => { const r = ds.getBoundingClientRect(); vx = (e.clientX - r.left) / r.width; vy = (e.clientY - r.top) / r.height; draw(); };
+    ds.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || ds.classList.contains('grab')) at(e); });
+    v.style.touchAction = 'none';
+    v.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') return; ds.classList.add('grab'); v.setPointerCapture(e.pointerId); });
+    v.addEventListener('pointermove', (e) => { if (ds.classList.contains('grab')) at(e); });
+    v.addEventListener('pointerup', () => ds.classList.remove('grab'));
+    v.addEventListener('keydown', (e) => { const k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key]; if (!k) return; e.preventDefault(); vx += k[0] * 0.04; vy += k[1] * 0.04; draw(); });
+    bts.forEach((b, i) => b.addEventListener('click', () => { cur = i; load(figs[i]); figs.forEach((f, j) => f.classList.toggle('on', j === i)); bts.forEach((x, j) => x.setAttribute('aria-pressed', String(j === i))); const img = figs[i].querySelector('img'); if (img.complete && img.naturalWidth) draw(); else img.addEventListener('load', draw, { once: true }); }));
+    const img0 = figs[0].querySelector('img'); if (img0.complete) draw(); else img0.addEventListener('load', draw, { once: true });
+    addEventListener('resize', draw);
+    // the study photographs load once the section is near
+    new IntersectionObserver((es, o) => es.forEach((e) => { if (e.isIntersecting) { figs.forEach(load); o.disconnect(); } }), { rootMargin: '600px' }).observe(ds);
+  }
+
+  // Full-screen data centre plate scales in; the layered industrial composition drifts in depth.
+  if (!still) {
+    const sc = [...d.querySelectorAll('.fsx-m')], ly = [...d.querySelectorAll('[data-lyr]')];
+    let tk = false;
+    const run = () => { tk = false; const vh = innerHeight;
+      sc.forEach((m) => { const r = m.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const p = clamp(1 - r.top / vh, 0, 1); m.style.setProperty('--sc', (1.14 - 0.14 * p).toFixed(4)); });
+      ly.forEach((m) => { const r = m.getBoundingClientRect(); if (r.bottom < 0 || r.top > vh) return; const k = clamp(((r.top + r.height / 2) - vh / 2) / vh, -1, 1); m.style.setProperty('--ly', k.toFixed(4)); }); };
+    if (sc.length || ly.length) { addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true }); run(); }
+  }
 })();

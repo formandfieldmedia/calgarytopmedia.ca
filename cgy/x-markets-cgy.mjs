@@ -12,7 +12,7 @@ const REGION_PERMIT = {
 const NO_OFFICE = { en: ['Do you have an office here?', 'No. We do not operate a public studio or storefront office. Crews travel to your location anywhere in Calgary and Alberta.'], fr: ['Avez-vous un bureau ici?', 'Non. Nous n’exploitons ni studio public ni bureau ouvert au public. Les équipes se déplacent chez vous, partout à Calgary et en Alberta.'] };
 const P = (slug, fslug, kind, lat, lon, photos, industries, services, en, fr, permit) => ({ slug, fslug, kind, lat, lon, photos, industries, services, en: { ...en, ...(permit ? { permit: permit.en } : {}) }, fr: { ...fr, ...(permit ? { permit: permit.fr } : {}) } });
 export default [
-P('downtown-calgary', 'centre-ville-calgary', 'calgary', 51.0467, -114.0656, ['#y15002', '#y15004', 'corporate'],
+P('downtown-calgary', 'centre-ville-calgary', 'calgary', 51.0467, -114.0656, ['#y15002', 'corporate', 'architecture'],
   ['oil-and-gas', 'corporate-enterprise', 'financial-services', 'pipelines-midstream'], ['oilfield-energy-media', 'corporate-brand-films', 'investor-communications', 'corporate-photography'],
   { name: 'Downtown Calgary', title: 'Corporate and Energy Video Production in Downtown Calgary',
     desc: 'Corporate, energy and financial video production and photography in downtown Calgary: head offices, executive media, investor communications and campaigns.',
@@ -50,7 +50,7 @@ P('beltline-victoria-park', 'beltline-victoria-park', 'calgary', 51.0386, -114.0
     work: [['Production d’agences et de marques', 'Publicités, photographie de campagne et contenus pour les médias sociaux destinés aux agences et aux marques.'], ['Couverture de congrès et de salons', 'Conférences, exposants et montages le jour même dans les lieux du quartier.'], ['Hôtellerie et lieux d’événements', 'Restaurants, hôtels et espaces d’événements pour le marketing.'], ['Immobilier commercial', 'Immeubles mixtes et résidentiels pour la location et la vente.']],
     faq: [NO_OFFICE.fr, ['Pouvez-vous couvrir un congrès sur plusieurs jours?', 'Oui. La couverture de plusieurs jours est planifiée selon le déroulement, avec des montages livrés pendant ou après l’événement.']] }),
 
-P('east-village', 'east-village', 'calgary', 51.0450, -114.0480, ['architecture', 'architecture', '#y15004'],
+P('east-village', 'east-village', 'calgary', 51.0450, -114.0480, ['architecture', 'architecture', 'calgary'],
   ['architecture', 'commercial-real-estate', 'construction', 'government-institutional'], ['architectural-photography', 'construction-timelapse', 'virtual-tours-floor-plans', 'commercial-cinematography'],
   { name: 'East Village', title: 'Architectural and Development Media in Calgary’s East Village',
     desc: 'Architectural photography, development media and timelapse in Calgary’s East Village: new towers, public buildings, riverfront space and campaigns.',

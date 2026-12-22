@@ -86,8 +86,15 @@ LIBC={x['id']:x['c'] for x in json.load(open(os.path.join(os.path.dirname(os.pat
 pid=lambda h: [m for m in dict.fromkeys(re.findall(r'/media/calgary/([a-z]\d{3,5})-\d+\.webp',h))]
 LOW={'sport','events'}
 for home in ('/','/fr/'):
-  h=pages[home]; hero=re.search(r'<section class="hh.*?</section>',h,re.S).group(0)
-  if any(LIBC[i]!='production' for i in pid(hero)): F.append(f'{home}: first photograph is not commercial production')
+  h=pages[home]; hm=re.search(r'<section class="cgh".*?</section>',h,re.S)
+  if not hm: F.append(f'{home}: Calgary head office / field hero missing'); continue
+  hero=hm.group(0)
+  # Calgary hero (creative directive, 22 Dec 2026): a film viewfinder over head office and field; advertising leads its service list
+  if 'cgh-rec' not in hero or 'cgh-r' not in hero: F.append(f'{home}: hero viewfinder or comparison control missing')
+  sv=re.findall(r'<nav class="cgh-sv".*?href="([^"]+)"',hero,re.S)
+  if not sv or not re.search(r'/(services/advertising-production|fr/services/production-publicitaire)/$',sv[0]): F.append(f'{home}: advertising does not lead the hero service list')
+  after=h[hm.end():hm.end()+400]
+  if '<section class="adx"' not in after: F.append(f'{home}: advertising showcase does not follow the hero')
   for sec in ('adx','fmx','vs'):
     m=re.search(r'<section class="'+sec+r'[ "].*?</section>',h,re.S)
     if not m: F.append(f'{home}: showcase {sec} missing'); continue
@@ -119,7 +126,7 @@ ORDER=['advertising-agencies-brands','national-international-campaigns','oilfiel
 hubl=[x for x in dict.fromkeys(re.findall(r'href="/industries/([a-z-]+)/"',pages['/industries/'].split('<main',1)[1]))]
 if hubl[:len(ORDER)]!=ORDER: F.append(f'/industries/: leading order differs from the Calgary hierarchy: {hubl[:len(ORDER)]}')
 for home in ('/','/fr/'):
-  h=pages[home].split('<main',1)[1]; pos=[h.find(k) for k in ('class="adx"','id="video"','id="energy"','class="d2s"','class="tdm','id="datacentres"','class="vs"','id="corporate"','id="financial"')]
+  h=pages[home].split('<main',1)[1]; pos=[h.find(k) for k in ('class="adx"','id="video"','id="energy"','class="dst"','class="tdm','id="datacentres"','id="industrial"','id="corporate"','id="financial"','class="vs"')]
   if -1 in pos or pos!=sorted(pos): F.append(f'{home}: homepage sections out of the hierarchy order {pos}')
 # Flagship oilfield and oil and gas pages always carry photographs, never only typographic panels.
 for u in ['/industries/'+k+'/' for k in ORDER[2:12]]+['/services/oilfield-energy-media/']:
