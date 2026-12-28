@@ -4,7 +4,7 @@ export const site = {
   short: 'CGY',
   origin: 'https://calgarytopmedia.ca',
   // Owner to verify before launch: the inbox must exist and receive mail (directive section 18).
-  email: 'sales@canadatopmedia.ca',
+  email: 'sales@calgarytopmedia.ca',
   tagline: 'Commercial media production in Calgary and across Alberta.',
   tag: 'Creative excellence. Technical precision. Commercial strategy.',
   area: 'Calgary, the Calgary Region and Alberta',
