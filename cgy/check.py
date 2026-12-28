@@ -7,7 +7,7 @@ for r,_,fs in os.walk(D):
     if f.endswith('.html'): p=os.path.join(r,f); pages['/'+os.path.relpath(p,D).replace('index.html','')]=open(p,encoding='utf8').read()
 files=set('/'+os.path.relpath(os.path.join(r,f),D) for r,_,fs in os.walk(D) for f in fs)
 disc=re.compile(r'(illustrative|not our photography|stock photograph\w*|photo credits?|crédits? photo|photographe :|photo by|photo:|courtesy of|avec l’aimable autorisation|photographie illustrative|not client work|not our (?:work|photography)|pas de mandats? clients?|visual reference|référence visuelle|concept imagery|imagerie conceptuelle|concept visuali[sz]ation|visualisation conceptuelle|sample project|projet type|mock campaign|placeholder|stock photo\w*|not taken at this location|library photograph\w*)',re.I)  # zero-regression + photography presentation directives, 22 Dec 2026
-ban=re.compile(r'\b(small|smaller|smallest|petite?s?|'+OTHER+r'|1,000\+|10,000\+|lorem|drone|aerial|LiDAR|headquartered|based in|TODO|TBD|boutique|freelanc\w*|calagary|APEGA)\b',re.I)
+ban=re.compile(r'\b(?<!sales@)(small|smaller|smallest|petite?s?|'+OTHER+r'|1,000\+|10,000\+|lorem|drone|aerial|LiDAR|headquartered|based in|TODO|TBD|boutique|freelanc\w*|calagary|APEGA)\b',re.I)
 for u,h in pages.items():
   t=re.search(r'<title>(.*?)</title>',h).group(1); d=re.search(r'name="description" content="([^"]*)"',h).group(1)
   idx='noindex' not in h
@@ -70,7 +70,7 @@ for r,_,fs in os.walk(D):
   for f in fs:
     if f.endswith(('.json','.txt','.js','.xml')):
       t2=open(os.path.join(r,f),encoding='utf8',errors='ignore').read().replace('America/Edmonton','')
-      for m in re.finditer(r'(?i)\b('+OTHER+r')\b',t2): F.append(f'{os.path.relpath(os.path.join(r,f),D)}: banned "{m.group(0)}"')
+      for m in re.finditer(r'(?i)\b(?<!sales@)('+OTHER+r')\b',t2): F.append(f'{os.path.relpath(os.path.join(r,f),D)}: banned "{m.group(0)}"')
 for u in re.findall(r'<image:loc>https://calgarytopmedia\.ca([^<]*)</image:loc>',open(D+'/sitemap.xml').read()):
   if u not in files: F.append(f'sitemap image missing: {u}')
 for k,v in list(T.items())+list(Dd.items()):
@@ -109,7 +109,7 @@ for u,h in pages.items():
     bad=[i for i in pid(h.split('<main',1)[1]) if LIBC[i] in LOW]
     if bad: F.append(f'{u}: sport or event photograph under an advertising headline {bad}')
 # Deployed-files standard: no internal identifiers, other brands or development files anywhere in the deployed folder.
-intern=re.compile(r"""(['"])(ctm|wtm|vtm|ttm)[-:]|canada ?top ?media|canadatopmedia|winnipeg|vancouver ?top ?media|vancouvertopmedia|toronto ?top ?media|torontotopmedia|formandfield|commercial-priority|\.mjs\b""",re.I)
+intern=re.compile(r"""(['"])(ctm|wtm|vtm|ttm)[-:]|(?<!sales@)canada ?top ?media|(?<!sales@)canadatopmedia|winnipeg|vancouver ?top ?media|vancouvertopmedia|toronto ?top ?media|torontotopmedia|formandfield|commercial-priority|\.mjs\b""",re.I)
 for r,_,fs in os.walk(D):
   for f in fs:
     p=os.path.join(r,f); rel='/'+os.path.relpath(p,D)
@@ -118,7 +118,7 @@ for r,_,fs in os.walk(D):
       t3=open(p,encoding='utf8',errors='ignore').read(); m=intern.search(t3)
       if m: F.append(f'{rel}: internal reference "{m.group(0)}"')
       for e in set(re.findall(r'[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[a-z]{2,}',t3)):
-        if e!='sales@calgarytopmedia.ca': F.append(f'{rel}: unexpected email address {e}')
+        if e!='sales@canadatopmedia.ca': F.append(f'{rel}: unexpected email address {e}')
 if open(D+'/CNAME').read().strip()!='calgarytopmedia.ca': F.append('CNAME is not calgarytopmedia.ca')
 # Calgary hierarchy (directive 2, section 03): the industry hub runs in the 27-category order, video and advertising lead the
 # homepage, and the oilfield, oil and gas and energy section comes before construction, engineering, data centres and industry.

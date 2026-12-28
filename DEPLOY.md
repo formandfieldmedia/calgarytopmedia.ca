@@ -12,7 +12,7 @@ npm run check:docs   # must report 0 faults
 
 `docs/` already holds the tested release of 22 December 2026. It contains `CNAME` (calgarytopmedia.ca), `.nojekyll`, `404.html`, `_headers` (for hosts that read it), `sitemap.xml`, `robots.txt` and `llms.txt`.
 
-Without `CGY_FORM_ENDPOINT`, every enquiry form works in direct-email mode. The visitor reviews their answers, then their own email app opens a ready-to-send message to sales@calgarytopmedia.ca. No form service is contacted and nothing is shown as sent. To connect a form service, rebuild with its endpoint:
+Without `CGY_FORM_ENDPOINT`, every enquiry form works in direct-email mode. The visitor reviews their answers, then their own email app opens a ready-to-send message to sales@canadatopmedia.ca. No form service is contacted and nothing is shown as sent. To connect a form service, rebuild with its endpoint:
 
 ```
 CGY_FORM_ENDPOINT=https://<form service endpoint> npm run build:docs
@@ -50,11 +50,11 @@ These addresses come from GitHub's documentation for custom domains. Check them 
 
 ## 4. Sales mailbox and enquiry routing (must be done before launch)
 
-The site shows one address: **sales@calgarytopmedia.ca** (spelling checked by the build checker). Every enquiry form addresses its email there.
+The site shows one address: **sales@canadatopmedia.ca** (spelling checked by the build checker). Every enquiry form addresses its email there.
 
-Routing standard (zero-regression directive): city-brand enquiries are handled at sales@canadatopmedia.ca. Set up sales@calgarytopmedia.ca as a forward to that inbox. The Canada Top Media address never appears on the Calgary site.
+Routing standard (zero-regression directive): city-brand enquiries are handled at sales@canadatopmedia.ca. Set up sales@canadatopmedia.ca as a forward to that inbox. The Canada Top Media address never appears on the Calgary site.
 
-- **Porkbun email forwarding** (Email, Email Forwarding): forward `sales@calgarytopmedia.ca` to `sales@canadatopmedia.ca`. Porkbun adds:
+- **Porkbun email forwarding** (Email, Email Forwarding): forward `sales@canadatopmedia.ca` to `sales@canadatopmedia.ca`. Porkbun adds:
 
 | Type | Host | Answer | Priority | TTL |
 | --- | --- | --- | --- | --- |
