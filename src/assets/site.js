@@ -648,7 +648,7 @@ document.addEventListener('input', (e) => { const t = e.target; if (!t.classList
   const crumbs = [...d.querySelectorAll('.bc li')].map((li) => li.textContent.trim());
   const kinds = { Industries: 'industry', Capabilities: 'service', Services: 'service', Locations: 'location', Markets: 'location', Scopes: 'scope', Programs: 'program', Deliverables: 'deliverable', Solutions: 'scope', 'Marchés': 'location', Canada: 'location', 'Portées de production': 'scope', 'Programmes récurrents': 'program', Livrables: 'deliverable' };
   if (crumbs.length >= 3 && kinds[crumbs[1]]) { const c = read(); c[kinds[crumbs[1]]] = crumbs[crumbs.length - 1]; if (kinds[crumbs[1]] === 'industry' && crumbs.length >= 4) c.sector = crumbs[2]; save(c); }
-  const form = d.querySelector('form[data-form]:not(.qf), form[data-planner]');
+  const form = d.querySelector('form[data-form]:not(.qf):not([data-enq]), form[data-planner]');
   if (form) {
     const c = read(), LABEL = fr ? { industry: 'Industrie', service: 'Service', location: 'Lieu', scope: 'Type de projet', program: 'Programme', deliverable: 'Livrable' } : { industry: 'Industry', service: 'Service', location: 'Location', scope: 'Project type', program: 'Program', deliverable: 'Deliverable' }, keys = Object.keys(LABEL).filter((k) => c[k]);
     if (keys.length) {

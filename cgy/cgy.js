@@ -502,3 +502,11 @@
     if (sc.length || ly.length) { addEventListener('scroll', () => { if (!tk) { tk = true; requestAnimationFrame(run); } }, { passive: true }); run(); }
   }
 })();
+
+// Core service pages: a line of the scope goes to the enquiry on the same page and is already written in. Industry pages remember the
+// industry, so the enquiry opens with it chosen.
+(() => {
+  const d = document, topic = d.body.dataset.topic || '';
+  try { if (topic.startsWith('industry:')) sessionStorage.setItem('tm-k', topic.slice(9)); } catch (e) { /* storage is optional */ }
+  d.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-about]'), m = d.getElementById('q-message'); if (a && m && !m.value.trim()) { m.value = a.dataset.about + '\n'; m.dispatchEvent(new Event('input', { bubbles: true })); } });
+})();
