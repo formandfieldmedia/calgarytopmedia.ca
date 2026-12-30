@@ -96,7 +96,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(OUT + '/assets', { recursive: true });
 // The previous release's hashed scripts and styles are carried into this one (cgy/previous-assets/), so a page cached from the
 // last release never loses its assets while the new release propagates. Empty for the first release.
-if (fs.existsSync('cgy/previous-assets')) for (const f of fs.readdirSync('cgy/previous-assets')) if (/^[a-z]+\.[0-9a-f]{8}\.(js|css)$/.test(f)) fs.copyFileSync('cgy/previous-assets/' + f, `${OUT}/assets/${f}`);
+if (fs.existsSync('cgy/previous-assets')) for (const f of fs.readdirSync('cgy/previous-assets')) if (/^[a-z]+\.[0-9a-f]{8}\.(js|css|woff2)$/.test(f)) fs.copyFileSync('cgy/previous-assets/' + f, `${OUT}/assets/${f}`);
 const hash = (b) => crypto.createHash('md5').update(b).digest('hex').slice(0, 8);
 const FRV = []; // French terminology faults, reported together at the end of the build
 const write = (f, s) => { if (/^\/?fr\//.test(f) && f.endsWith('.html')) { s = s.split(/(<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>)/).map((x, i) => i % 2 ? x : RULES.frenchTypography(x)).join(''); try { RULES.assertFrench(s.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' '), f); } catch (e) { FRV.push(e.message); } } const p = path.join(OUT, f); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, s); };
