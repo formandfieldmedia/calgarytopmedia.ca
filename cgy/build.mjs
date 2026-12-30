@@ -1,6 +1,7 @@
 // Calgary Top Media static site generator, English and French.
 //   node cgy/build.mjs  → dist-cgy/  (production: canonical URLs on calgarytopmedia.ca)
 // Base styles, scripts and fonts: src/assets/. Calgary's own layer: cgy/cgy.css and cgy/cgy.js. Shared page sections: offer/.
+import { lean } from './lean.mjs';
 import fs from 'node:fs';
 import { calendar, META as LIGHT, questions as lightQ } from './light/page.mjs';
 import path from 'node:path';
@@ -153,9 +154,9 @@ if (!LIBBY[EN.photos.hero.id]) throw new Error('hero photograph missing from the
       if (fs.statSync(out).size > cap) OVERB.push(`${ph.id}-${w}.${ext}`);
       fs.copyFileSync(out, `${OUT}/media/calgary/${ph.id}-${w}.${ext}`);
     }
-    const lq = (await sharp(buf).grayscale().resize(24).webp({ quality: 40 }).toBuffer()).toString('base64');
+    const lq = (await sharp(buf).grayscale().resize(24).webp({ quality: 40 }).toBuffer()).toString('base64'); const tone = (await sharp(buf).grayscale().flatten().resize(1, 1, { fit: 'fill' }).greyscale().raw().toBuffer())[0].toString(16).padStart(2, '0').repeat(3);
     if (!FRALT_MAP[ph.alt]) throw new Error('French description missing for ' + ph.id);
-    IMG[ph.id] = { base: `calgary/${ph.id}`, ws, w: ph.w, h: ph.h, lq, o: ph.o, c: ph.c, alt: { en: ph.alt, fr: FRALT_MAP[ph.alt] } };
+    IMG[ph.id] = { base: `calgary/${ph.id}`, ws, w: ph.w, h: ph.h, lq, tone, o: ph.o, c: ph.c, alt: { en: ph.alt, fr: FRALT_MAP[ph.alt] } };
   })());
   for (let i = 0; i < jobs.length; i += 6) await Promise.all(jobs.slice(i, i + 6));
   if (OVERB.length) console.log(`images still over budget at the quality floor: ${OVERB.join(", ")}`);
@@ -267,7 +268,7 @@ function pic(slot, lang, { sizes = '100vw', eager = false, alt, defer = false } 
   const m = IMG[slot]; const set = (ext) => m.ws.map((w) => `/media/${m.base}-${w}.${ext} ${w}w`).join(', ');
   const big = m.ws.at(-2) || m.ws.at(-1);
   const d = defer ? 'data-' : ''; // deferred: a carousel slide, hover preview or menu photograph, loaded when it is about to show
-  return `<picture><source type="image/avif" ${d}srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" ${d}srcset="${set('webp')}" sizes="${sizes}"><img ${d}src="/media/${m.base}-${big}.webp" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt ?? m.alt[lang])}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="background-image:url(data:image/webp;base64,${m.lq})"></picture>`;
+  return `<picture><source type="image/avif" ${d}srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" ${d}srcset="${set('webp')}" sizes="${sizes}"><img ${d}src="/media/${m.base}-${big}.webp" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt ?? m.alt[lang])}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="${eager ? `background-image:url(data:image/webp;base64,${m.lq})` : `background:#${m.tone}`}"></picture>`;
 }
 
 // the shared sections stand below the first screen of the home page, so their styles may arrive after it; elsewhere they load first
@@ -804,6 +805,7 @@ write('CNAME', 'calgarytopmedia.ca\n');
 // GitHub Pages: serve the built files exactly as they are (no Jekyll pass).
 write('.nojekyll', '');
 await sharp(`library/${LIBBY[EN.photos.hero.id].file}`).grayscale().resize(1200, 630, { fit: 'cover', position: 'centre' }).composite([{ input: Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630"><rect width="1200" height="630" fill="#000" opacity=".35"/><svg x="64" y="430" width="420" height="160" viewBox="${LG.vb}"><path fill="#fff" d="${LG.d}"/><path fill="#e10600" d="${LG.red}"/></svg></svg>`) }]).jpeg({ quality: 82 }).toFile(`${OUT}/og.jpg`);
+lean(OUT, cssName, hash, walk);
 const html = walk(OUT).filter((f) => f.endsWith('.html'));
 console.log(`${OUT}: ${pages.length} indexable pages (${pages.filter((p) => p.startsWith('/fr/')).length} French), ${html.length} HTML files, ${LIB.length} photographs`);
 if (process.env.CGY_PHOTO_MAP) fs.writeFileSync(process.env.CGY_PHOTO_MAP, JSON.stringify({ services: XS.map((s) => [s.slug, SVP(s.slug)]), industries: XIND.map((x) => [x.slug, INP(x.slug)]), places: XMK.map((m) => [m.slug, MKP(m)]), plans: PLAN }, null, 1));
