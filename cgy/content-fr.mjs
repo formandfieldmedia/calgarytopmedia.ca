@@ -52,7 +52,7 @@ export const faq = [
   ['Pouvez-vous livrer en français et en anglais?', 'Oui. Les versions française et anglaise, les sous-titres et les sous-titres codés sont planifiés dès le départ, de sorte que les campagnes nationales et les publics bilingues sont servis sans seconde production.'],
   ['Comment la confidentialité est-elle assurée?', 'Le matériel est transmis sous entente de confidentialité au moyen de liens de visionnement à accès contrôlé. Les équipements, installations, projets et résultats non divulgués sont filmés sur des plateaux fermés ou des sites contrôlés au besoin, et rien n’est publié ni réutilisé sans approbation écrite.'],
   ['À qui appartiennent les images et les photos?', 'La propriété et l’utilisation sont définies par écrit dans chaque proposition : médias, territoires, durée, talents et musique. Les usages à long terme et internes sont convenus d’avance afin que les contenus puissent être réutilisés sans surprise.'],
-  ['Travaillez-vous sur des programmes à long terme autant que sur des projets ponctuels?', 'Oui. Une grande partie du travail se fait en partenariats annuels, en mandats mensuels et en programmes de documentation qui suivent un projet, une installation ou un calendrier de campagnes. Chaque programme est défini et proposé individuellement.'],
+  ['Travaillez-vous sur des programmes à long terme autant que sur des projets ponctuels?', 'Oui. Un partenariat annuel, un mandat mensuel ou un programme de documentation peut suivre un projet, une installation ou un calendrier de campagnes. Chaque programme est défini et proposé individuellement.'],
 ];
 
 export const districts = [

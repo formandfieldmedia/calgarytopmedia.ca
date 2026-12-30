@@ -59,7 +59,7 @@ export const faq = [
   ['Can you deliver in English and French?', 'Yes. English and French versions, subtitles and captions are planned from the start, so national campaigns and bilingual audiences are covered without a second production.'],
   ['How is confidentiality handled?', 'Material is shared under non-disclosure agreements through access-controlled review links. Unreleased equipment, facilities, projects and results are filmed on closed sets or controlled sites where needed, and nothing is published or reused without written approval.'],
   ['Who owns the footage and photography?', 'Ownership and usage are defined in writing in each proposal: media, territories, duration, talent and music. Long-term and internal uses are agreed up front so assets can be reused without surprises.'],
-  ['Do you work on long-term programs as well as single projects?', 'Yes. Much of the work runs as annual partnerships, monthly retainers and documentation programs that follow a project, a facility or a campaign calendar. Each program is scoped and proposed individually.'],
+  ['Do you work on long-term programs as well as single projects?', 'Yes. Annual partnerships, monthly retainers and documentation programs can follow a project, a facility or a campaign calendar. Each program is scoped and proposed individually.'],
 ];
 
 // Calgary and region: one line per place, shown on the Calgary and Alberta hub page.
