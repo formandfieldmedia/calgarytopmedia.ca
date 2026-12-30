@@ -87,6 +87,8 @@
   // Format explorer
   d.querySelectorAll('.fmx').forEach((x) => {
     const f = x.querySelector('.fmx-f'), r = x.querySelector('.fmx-r');
+    // the full version uses radio buttons: the style sheet changes the frame, this moves the title inside it
+    x.querySelectorAll('.fmx-c input').forEach((b) => b.addEventListener('change', () => { f.className = 'fmx-f ' + b.value; r.textContent = b.parentNode.querySelector('b').textContent + ' · ' + b.parentNode.querySelector('span').textContent; }));
     x.querySelectorAll('.fmx-c button').forEach((b) => b.addEventListener('click', () => {
       x.querySelectorAll('.fmx-c button').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
       f.style.setProperty('--ar', b.dataset.ar); if (b.dataset.f) f.className = 'fmx-f ' + b.dataset.f; r.textContent = b.querySelector('b').textContent + ' · ' + b.querySelector('span').textContent;
