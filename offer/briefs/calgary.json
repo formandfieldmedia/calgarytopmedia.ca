@@ -1,0 +1,217 @@
+{
+ "id": "calgary",
+ "sectors": [
+  {
+   "key": "oil-and-gas",
+   "service": "video",
+   "n": [
+    "Oil and gas",
+    "Pétrole et gaz"
+   ],
+   "buyer": [
+    "a producer’s sustainability or investor lead, with an emissions update coming",
+    "la personne responsable de la durabilité ou des investisseurs chez un producteur, à l’approche du bilan des émissions"
+   ],
+   "question": [
+    "Our methane number fell. How do we show an investor what was actually fixed?",
+    "Nos émissions de méthane ont baissé. Comment montrer à un investisseur ce qui a vraiment été réparé?"
+   ],
+   "film": [
+    "To the eye, a clean flange on a blue morning. A technician raises an infrared camera and the picture fills with something moving. She hangs a tag. A mechanic turns a wrench a quarter turn. She looks again, for a long time, and the frame is still.",
+    "À l’œil nu, une bride propre par un matin bleu. Une technicienne lève une caméra infrarouge, et l’image se remplit de quelque chose qui bouge. Elle accroche une étiquette. Un mécanicien donne un quart de tour de clé. Elle regarde encore, longtemps, et plus rien ne bouge."
+   ],
+   "plan": [
+    "Alberta requires leak surveys once or three times a year, depending on the facility, so we join one that is already scheduled. The site stays unnamed, and every figure is matched to the filed record before anyone says it aloud.",
+    "L’Alberta exige des relevés de fuites une ou trois fois par an, selon l’installation : nous suivons un relevé déjà au calendrier. Le lieu reste anonyme, et chaque chiffre est comparé au dossier déposé avant d’être prononcé."
+   ],
+   "get": [
+    "A 75-second film, a silent infrared clip for presentations, stills of the crew, and a one-page note on how the survey was done",
+    "Un film de 75 secondes, une séquence infrarouge sans son pour les présentations, des photos de l’équipe et une fiche d’une page sur la méthode du relevé"
+   ],
+   "act": [
+    "Show the repair",
+    "Montrer la réparation"
+   ]
+  },
+  {
+   "key": "engineering-epcm",
+   "service": "video",
+   "n": [
+    "Engineering",
+    "Ingénierie"
+   ],
+   "buyer": [
+    "the managing partner of a firm with several disciplines under one roof",
+    "l’associée directrice d’une firme qui réunit plusieurs disciplines"
+   ],
+   "question": [
+    "Six disciplines, one fee. How do we explain what the client is paying for?",
+    "Six disciplines, une seule facture. Comment expliquer au client ce qu’il paie?"
+   ],
+   "film": [
+    "An elevator, one take. A client gets in at the +15 and asks about their project. At each floor a different discipline steps aboard and adds one sentence: process, structural, electrical. The last to enter has mud on her boots. By the thirtieth floor the client could explain the job.",
+    "Un ascenseur, une seule prise. Un client monte au niveau des passerelles +15 et demande où en est son projet. À chaque étage, une discipline entre et ajoute une phrase : procédés, structure, électricité. La dernière à monter a de la boue sur ses bottes. Au trentième, le client pourrait expliquer le projet lui-même."
+   ],
+   "plan": [
+    "On weekends the +15 walkways open at nine, which leaves a Sunday dawn without passersby. The building takes one elevator out of service with its technician present, and tenants are told a week ahead.",
+    "La fin de semaine, les passerelles +15 ouvrent à 9 h, ce qui laisse l’aube du dimanche sans passants. L’immeuble réserve un ascenseur au tournage, avec son technicien sur place, et les locataires sont avisés une semaine d’avance."
+   ],
+   "get": [
+    "A 45-second commercial, a vertical version framed for the shape of an elevator, six clips by discipline, and portraits of the cast",
+    "Un message de 45 secondes, une version verticale cadrée pour la forme même d’un ascenseur, six capsules par discipline et les portraits de la distribution"
+   ],
+   "act": [
+    "Talk about the elevator film",
+    "Parler du film dans l’ascenseur"
+   ]
+  },
+  {
+   "key": "financial-services",
+   "service": "video",
+   "n": [
+    "Finance",
+    "Finance"
+   ],
+   "buyer": [
+    "a credit union or wealth manager whose clients are paid by the project",
+    "une coopérative de crédit ou un gestionnaire de patrimoine dont les clients sont payés au projet"
+   ],
+   "question": [
+    "Some months our clients earn double, others nothing. How do we advertise to a life like that?",
+    "Certains mois, nos clients gagnent le double; d’autres mois, rien. Comment parler à ces vies-là dans une publicité?"
+   ],
+   "film": [
+    "One kitchen table, one camera position, twelve months. In February it is covered in pay stubs and takeout. In May, bills and a child’s homework. The couple argue without looking up. In June a third chair appears, an adviser sits in it, and someone finally clears the table.",
+    "Une table de cuisine, un seul point de vue, douze mois. En février, elle est couverte de talons de paie et de mets à emporter. En mai, de factures et de devoirs d’enfant. Le couple se dispute sans lever les yeux. En juin, une troisième chaise apparaît, une conseillère s’y assoit, et quelqu’un débarrasse enfin la table."
+   ],
+   "plan": [
+    "A built set, two actors, two days. Statements, names and amounts are invented for the film, and compliance approves the printed props as carefully as the script.",
+    "Un décor construit, deux comédiens, deux jours. Les relevés, les noms et les montants sont inventés pour le film, et la conformité approuve les accessoires imprimés avec autant de soin que le scénario."
+   ],
+   "get": [
+    "A 60-second commercial, a 30, a 15, a poster for branches, and English and French performances recorded on the same set",
+    "Un message de 60 secondes, un de 30, un de 15, une affiche pour les succursales et deux interprétations, en français et en anglais, tournées dans le même décor"
+   ],
+   "act": [
+    "Describe your client’s year",
+    "Raconter l’année d’un client"
+   ]
+  },
+  {
+   "key": "commercial-real-estate",
+   "service": "video",
+   "n": [
+    "Commercial development",
+    "Immobilier commercial"
+   ],
+   "buyer": [
+    "a landlord or developer with one floor of a downtown tower to lease",
+    "un propriétaire ou un promoteur qui a un étage à louer dans une tour du centre-ville"
+   ],
+   "question": [
+    "An empty floor looks like every other empty floor. How do we lease ours?",
+    "Un étage vide ressemble à tous les étages vides. Comment louer le nôtre?"
+   ],
+   "film": [
+    "Nobody has rented this floor for two years, except the sun. The cleaner knows where it is at every hour; she eats lunch in it. A tenant comes to look, the broker starts his speech, and the tenant asks her instead. Coffee there until ten, she says. At four everyone wants this corner, so don’t give it to the boss.",
+    "Personne n’a loué cet étage depuis deux ans, sauf le soleil. La préposée à l’entretien sait où il se trouve à toute heure : elle y mange son lunch. Une locataire vient visiter, le courtier commence son discours, et c’est à la préposée qu’elle pose ses questions. Le café là-bas jusqu’à dix heures, répond celle-ci. À quatre heures, tout le monde voudra ce coin; ne le donnez pas au patron."
+   ],
+   "plan": [
+    "The sun makes the schedule, so one camera stays on the empty floor from dawn to dusk a week before the actors arrive. If the west side sees the Rockies, we hold three dates and take the clear one. Floor areas on screen match the lease drawings.",
+    "C’est le soleil qui fait l’horaire : une caméra reste sur l’étage vide de l’aube au crépuscule, une semaine avant l’arrivée des comédiens. Si le côté ouest donne sur les Rocheuses, nous réservons trois dates et prenons la plus claire. Les superficies à l’écran correspondent aux plans du bail."
+   ],
+   "get": [
+    "A 60-second leasing film, a vertical cut brokers can text, stills at four times of day, and a printed floor plan marked with the path of the sun",
+    "Un film de location de 60 secondes, une version verticale que les courtiers envoient par texto, des photos à quatre moments de la journée et un plan d’étage imprimé où est tracée la course du soleil"
+   ],
+   "act": [
+    "Show us the empty floor",
+    "Nous montrer l’étage vide"
+   ]
+  }
+ ],
+ "brief": {
+  "title": [
+   "The needle moves",
+   "L’aiguille bouge"
+  ],
+  "for": [
+   "A Calgary energy or infrastructure company with one milestone to report, and the shareholders, lenders and partners who have read the schedule and want to see the day it came true.",
+   "Une société calgarienne d’énergie ou d’infrastructures qui a un seul jalon à annoncer, et les actionnaires, prêteurs et partenaires qui connaissent l’échéancier et veulent voir le jour où il s’est réalisé."
+  ],
+  "idea": [
+   "At eight in the morning the project lead stands in a downtown review room and gets the question every investor has: when will we know it works? The film leaves it unanswered and drives. By mid-afternoon she is standing in the one spot the operator has approved, in a hard hat, beside a gauge that has read zero since the day it was installed. Someone opens a valve. The needle lifts. She says nothing, and nobody asks her to.",
+   "À 8 h, la chargée de projet est debout dans une salle de revue du centre-ville, et on lui pose la question de tous les investisseurs : quand saurons-nous que ça marche? Le film ne répond pas. Il prend la route. En milieu d’après-midi, elle se tient au seul endroit autorisé par l’exploitant, casque sur la tête, devant un manomètre qui marque zéro depuis son installation. Quelqu’un ouvre une vanne. L’aiguille se soulève. Elle ne dit rien, et personne ne le lui demande."
+  ],
+  "shots": [
+   [
+    "Eight o’clock, the review room seen from the corridor: six chairs, a start-up sequence on the wall, one person standing. Somebody asks when.",
+    "Huit heures, la salle de revue vue du corridor : six chaises, une séquence de démarrage au mur, une personne debout. Quelqu’un demande quand."
+   ],
+   [
+    "One unbroken shot from the passenger seat. Towers in the side mirror, then suburbs, then fence posts, then nothing but road.",
+    "Un seul plan, depuis le siège du passager. Des tours dans le rétroviseur, puis des banlieues, puis des piquets de clôture, puis rien que la route."
+   ],
+   [
+    "The gauge fills the frame, at zero. No music. Wind on the microphone, a boot on gravel, a voice on a radio.",
+    "Le manomètre, plein cadre, à zéro. Pas de musique. Le vent dans le micro, une botte sur le gravier, une voix à la radio."
+   ],
+   [
+    "The needle moves. We cut to her face and stay there until she remembers to breathe.",
+    "L’aiguille bouge. Nous passons à son visage et nous y restons jusqu’à ce qu’elle se souvienne de respirer."
+   ]
+  ],
+  "access": [
+   [
+    "The operator names the filming position, the escort and the hour. If start-up slips, the downtown scene is already finished and the field crew waits for the new date.",
+    "L’exploitant fixe la position de tournage, l’accompagnateur et l’heure. Si le démarrage est reporté, la scène du centre-ville est déjà terminée et l’équipe de terrain attend la nouvelle date."
+   ],
+   [
+    "Nothing material reaches the screen before the news release is out. Investor relations and counsel clear the script, then check the final cut against the released text.",
+    "Aucune information importante n’apparaît à l’écran avant la publication du communiqué. Les relations avec les investisseurs et le service juridique approuvent le scénario, puis comparent le montage final au texte publié."
+   ],
+   [
+    "Drawings, tag numbers, coordinates and partner names are cleared or replaced before a camera enters the building.",
+    "Les plans, les numéros d’équipement, les coordonnées géographiques et les noms de partenaires sont autorisés ou remplacés avant qu’une caméra entre dans l’immeuble."
+   ]
+  ],
+  "get": [
+   [
+    "one 90-second investor film",
+    "un film de 90 secondes pour les investisseurs"
+   ],
+   [
+    "a 40-second version for the results page",
+    "une version de 40 secondes pour la page des résultats"
+   ],
+   [
+    "a cut without narration for the annual meeting",
+    "un montage sans narration pour l’assemblée annuelle"
+   ],
+   [
+    "eight stills sized for the annual report",
+    "huit photos au format du rapport annuel"
+   ],
+   [
+    "a log of who approved each statement",
+    "un registre indiquant qui a approuvé chaque énoncé"
+   ]
+  ],
+  "lang": [
+   "English first, with a French version recorded by a French-speaking narrator for funds and analysts in Québec. Both pass through the same disclosure review.",
+   "L’anglais d’abord, puis une version française portée par une voix francophone pour les fonds et les analystes du Québec. Les deux passent le même examen de l’information."
+  ],
+  "use": [
+   "The investor page on results day, the annual meeting, lender presentations and, once the release is public, the company’s own channels.",
+   "La page des investisseurs le jour des résultats, l’assemblée annuelle, les présentations aux prêteurs et, une fois le communiqué public, les canaux de la société."
+  ],
+  "support": [
+   "One web page holds the investor film, the news release and three dated photographs, so a reader can check the words against the picture. The stills are lit for print the same day and can open the annual report.",
+   "Une seule page Web réunit le film pour les investisseurs, le communiqué et trois photos datées, pour qu’on puisse comparer les mots à l’image. Les photos sont éclairées pour l’impression le même jour et peuvent ouvrir le rapport annuel."
+  ],
+  "next": [
+   "Name the milestone, the expected date and the people who approve the words. We will send back a shooting plan, including one for the day it slips.",
+   "Nommez le jalon, la date prévue et les personnes qui approuvent les mots. Nous vous enverrons un plan de tournage, avec une version pour le jour où la date recule."
+  ]
+ }
+}

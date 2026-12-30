@@ -291,11 +291,11 @@
     // scanner stations and their sweep rings
     S.forEach((s, k) => { const t = T - k * 1.15; if (t < 0) return; const base = proj(eye, rr, uu, ff, f, s[0], s[1], s[2]), head = proj(eye, rr, uu, ff, f, s[0], s[1] + 1.5, s[2]); if (!base || !head) return;
       ctx.strokeStyle = 'rgba(255,255,255,.7)'; ctx.beginPath(); for (const a of [0, 2.1, 4.2]) { const l = proj(eye, rr, uu, ff, f, s[0] + Math.cos(a) * 0.45, s[1], s[2] + Math.sin(a) * 0.45); if (l) { ctx.moveTo(head[0], head[1]); ctx.lineTo(l[0], l[1]); } } ctx.stroke();
-      ctx.fillStyle = '#f00'; ctx.beginPath(); ctx.arc(head[0], head[1], 3.2 * sc, 0, 6.2832); ctx.fill();
-      if (t < 2.4 && !still) { const rad = t * 9, al = Math.max(0, 1 - t / 2.4); ctx.strokeStyle = `rgba(255,0,0,${0.85 * al})`; ctx.beginPath(); for (let a = 0; a <= 48; a++) { const g = a / 48 * 6.2832, p = proj(eye, rr, uu, ff, f, s[0] + Math.cos(g) * rad, s[1] + 0.02, s[2] + Math.sin(g) * rad); if (!p) continue; a ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke(); }
+      ctx.fillStyle = '#e10600'; ctx.beginPath(); ctx.arc(head[0], head[1], 3.2 * sc, 0, 6.2832); ctx.fill();
+      if (t < 2.4 && !still) { const rad = t * 9, al = Math.max(0, 1 - t / 2.4); ctx.strokeStyle = `rgba(225,6,0,${0.85 * al})`; ctx.beginPath(); for (let a = 0; a <= 48; a++) { const g = a / 48 * 6.2832, p = proj(eye, rr, uu, ff, f, s[0] + Math.cos(g) * rad, s[1] + 0.02, s[2] + Math.sin(g) * rad); if (!p) continue; a ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1]); } ctx.stroke(); }
       ctx.font = `${10 * sc}px "IBM Plex Mono", monospace`; ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillText(`S${k + 1}`, head[0] + 7 * sc, head[1] - 5 * sc); });
     if (MW.measure > 0.02) { const dims = [[[X0, 0, Z1 + 1.2], [X1, 0, Z1 + 1.2], '24.00 m'], [[X1 + 1.2, 0, Z0], [X1 + 1.2, 0, Z1], '14.00 m'], [[X0 - 0.8, 0, Z0], [X0 - 0.8, HT, Z0], '8.00 m'], [[-4, 0, -0.6], [-4, 3.5, -0.6], '3.50 m'], [[8.3, 0, -3], [8.3, 5.2, -3], '5.20 m']];
-      ctx.strokeStyle = `rgba(255,0,0,${MW.measure})`; ctx.fillStyle = `rgba(255,0,0,${MW.measure})`; ctx.font = `${11 * sc}px "IBM Plex Mono", monospace`;
+      ctx.strokeStyle = `rgba(225,6,0,${MW.measure})`; ctx.fillStyle = `rgba(225,6,0,${MW.measure})`; ctx.font = `${11 * sc}px "IBM Plex Mono", monospace`;
       for (const [a, b, lab] of dims) { const p = proj(eye, rr, uu, ff, f, ...a), q = proj(eye, rr, uu, ff, f, ...b); if (!p || !q) continue; ctx.beginPath(); ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); const dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy) || 1, nx = -dy / L * 5 * sc, ny = dx / L * 5 * sc; for (const e of [p, q]) { ctx.moveTo(e[0] - nx, e[1] - ny); ctx.lineTo(e[0] + nx, e[1] + ny); } ctx.stroke(); ctx.fillText(lab, (p[0] + q[0]) / 2 + 6 * sc, (p[1] + q[1]) / 2 - 6 * sc); } }
     if (!announced && T > SCAN_END && sts) { announced = true; sts.textContent = (fr ? `${N.toLocaleString('fr-CA')} points · 4 stations · ` : `${N.toLocaleString('en-CA')} points · 4 stations · `); }
   };
@@ -327,7 +327,7 @@
   const io = new IntersectionObserver((es) => es.forEach((x) => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -10% 0px', threshold: 0.12 });
   setTimeout(() => d.querySelectorAll('.wrv,.rv-i').forEach((e) => e.classList.add('in')), 4000);
   d.querySelectorAll('main h2').forEach((h) => {
-    if (h.closest('.hh,.adx,.fin,.pst') || h.querySelector('.mask,a,svg,b')) return;
+    if (h.closest('.hh,.adx,.fin,.pst,.x-root') || h.querySelector('.mask,a,svg,b')) return;
     const txt = h.textContent.replace(/\s+/g, ' ').trim(); if (!txt) return;
     let w = 0;
     const walk = (n) => [...n.childNodes].forEach((c) => { if (c.nodeType === 3) { const f = d.createDocumentFragment(); c.textContent.split(/(\s+)/).forEach((p) => { if (!p) return; if (/^\s+$/.test(p)) { f.appendChild(d.createTextNode(' ')); return; } const o = d.createElement('span'); o.className = 'wr'; o.setAttribute('aria-hidden', 'true'); const i = d.createElement('span'); i.style.setProperty('--w', w++); i.textContent = p; o.appendChild(i); f.appendChild(o); }); c.replaceWith(f); } else if (c.nodeType === 1) walk(c); });
@@ -344,7 +344,7 @@
   const push = (o) => { try { dl.push({ ...o, page, lang }); } catch (e) {} };
   d.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('a'); if (!a) return; const h = a.getAttribute('href') || '';
     if (/\/contact\//.test(h) || /^mailto:/.test(h) || /agency-partnerships|partenariats-agences|\/enterprise\/|\/fr\/entreprises\//.test(h)) push({ event: 'tt_cta', label: a.textContent.trim().slice(0, 80), href: h }); });
-  d.querySelectorAll('form[data-form]').forEach((f) => { let started = false; const pw = () => (f.querySelector('[name="pathway"]:checked, input[type="hidden"][name="pathway"]') || {}).value || 'general';
+  d.querySelectorAll('form[data-form]:not([data-enq])').forEach((f) => { let started = false; const pw = () => (f.querySelector('[name="pathway"]:checked, input[type="hidden"][name="pathway"]') || {}).value || 'general';
     f.addEventListener('focusin', () => { if (!started) { started = true; push({ event: 'tt_enquiry_start', pathway: pw() }); } });
     f.addEventListener('submit', () => push({ event: 'tt_enquiry_submit', pathway: pw() })); });
 })();
@@ -356,7 +356,7 @@
   let entry = '';
   try { entry = sessionStorage.getItem('tt-entry') || ''; if (!entry && topic) { entry = topic; sessionStorage.setItem('tt-entry', entry); } } catch (e) { entry = topic; }
   const q = new URLSearchParams(window.__pv ? window.__pv.q : location.search), ty = (q.get('type') || '').slice(0, 120);
-  d.querySelectorAll('form[data-form]').forEach((f) => {
+  d.querySelectorAll('form[data-form]:not([data-enq])').forEach((f) => {
     const set = (n, v) => { const el = f.querySelector(`input[name="${n}"]`); if (el && !el.value) el.value = v || ''; };
     set('topic', topic); set('entry_topic', entry);
     // Project type is a native menu (works on every phone); a type that is not listed goes to "Something else" with the text kept.
