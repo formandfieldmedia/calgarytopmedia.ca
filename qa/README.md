@@ -1,25 +1,26 @@
-# Release test scripts (Calgary Top Media)
+# Browser tests for the Calgary Top Media website
 
-These are the browser tests used for the 22 December 2026 release. You don't need them to build or deploy the site.
+These tests open the finished website in Chrome or Chromium. They are not needed to build or publish it.
 
-Setup (needs Google Chrome or Chromium installed):
+Set up once, then serve a build on port 8240:
 
 ```
 cd qa && npm install && cd ..
 export CHROME=/path/to/chrome     # default /usr/bin/google-chrome
-node qa/serve.mjs docs 8240 8241 qa/out/endpoint.jsonl &   # local GitHub Pages stand-in for docs/ on port 8240
 mkdir -p qa/out
+node qa/serve.mjs docs 8240 8241 qa/out/endpoint.jsonl &
 ```
 
 | Script | What it checks | Run |
 | --- | --- | --- |
-| `serve.mjs` | Serves a built folder like GitHub Pages does: static files, trailing-slash redirects, `404.html`, and POST refused with 405. It also runs a mock form endpoint on a second port. | `node qa/serve.mjs <folder> <port> <endpoint port> <log file>` |
-| `layout.mjs` | Every page at 390, 768 and 1440 px: script errors, failed files, sideways scroll, clipped or overlapping text, layout shift | `PORT=8240 PAGES=qa/pages-all.json OUT=qa/out/layout.json node qa/layout.mjs` |
-| `templates.mjs` | Accessibility (axe, WCAG 2.2 AA), keyboard and focus, skip link, reduced motion, layout shift, forms, search, language switch | `PORT=8240 PAGES=qa/pages-templates.json OUT=qa/out/templates.json node qa/templates.mjs` |
-| `headings.mjs` | Every heading stays inside its box and the viewport at each width | `BASE=http://localhost:8240 node qa/headings.mjs qa/pages-key.json '[390,1024,1440]' qa/out/headings.json` |
-| `enquiry-email.mjs` | Direct-email enquiries: fill, review, then open an email to the sales mailbox, with no form post | `node qa/enquiry-email.mjs http://localhost:8240 qa/enquiry-cases.json qa/out/enquiry.json` |
-| `enquiry-new-pages.mjs` | The new pages' enquiry buttons preselect the right enquiry type | `node qa/enquiry-new-pages.mjs http://localhost:8240` |
-| `french-scan.mjs` | Lists every French terminology match with its context | `node qa/french-scan.mjs docs ../cgy/commercial-priority.mjs` |
-| `image-compare.mjs` | 100% crops of two encodings of one photograph, for a visual comparison | `node qa/image-compare.mjs <a> <b> <out.png>` (run from the repository root, needs the root `npm ci`) |
+| `serve.mjs` | Serves a folder the way a static host does: files, trailing slashes, `404.html`, and no posting. A second port stands in for a delivery service. | `node qa/serve.mjs <folder> <port> <service port> <log file>` |
+| `enquiry-core.mjs` | The enquiry on the contact page, the five service pages and the four industry pages with a film, in both languages: right service and industry, fields, message, address, nothing posted | `node qa/enquiry-core.mjs http://localhost:8240` |
+| `enquiry-email.mjs` | The detailed forms: fill, review, then open an email to the sales address | `node qa/enquiry-email.mjs http://localhost:8240 qa/enquiry-cases.json qa/out/enquiry.json` |
+| `enquiry-from-pages.mjs` | Links from a page to its detailed form choose the right type of project | `node qa/enquiry-from-pages.mjs http://localhost:8240` |
+| `layout.mjs` | Pages at 390, 768 and 1440 px: script errors, failed files, sideways scrolling, cut or overlapping text, layout shift | `PORT=8240 PAGES=qa/pages-all.json OUT=qa/out/layout.json node qa/layout.mjs` |
+| `templates.mjs` | Accessibility (axe, WCAG 2.2 AA), keyboard and focus, reduced motion, layout shift, forms, search, language switch | `PORT=8240 PAGES=qa/pages-templates.json OUT=qa/out/templates.json node qa/templates.mjs` |
+| `headings.mjs` | Every heading stays inside its box and the window | `BASE=http://localhost:8240 node qa/headings.mjs qa/pages-key.json '[390,1024,1440]' qa/out/headings.json` |
+| `french-scan.mjs` | Lists every match of the French wording rules, with its context | `node qa/french-scan.mjs docs ../cgy/order.mjs` |
+| `image-compare.mjs` | Full-size crops of two encodings of one photograph, side by side | `node qa/image-compare.mjs <a> <b> <out.png>` |
 
-Page lists: `pages-all.json` (every page), `pages-templates.json` (one page per template), `pages-key.json` (key pages).
+Page lists: `pages-all.json` (every page), `pages-templates.json` (one page of each kind), `pages-key.json` (main pages).

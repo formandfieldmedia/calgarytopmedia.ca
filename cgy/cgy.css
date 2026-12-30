@@ -1,4 +1,4 @@
-/* Calgary Top Media: overrides on the shared Top Media design system */
+/* Calgary Top Media: this site's own styles, loaded after src/assets/site.css */
 .hd-b .logo{height:40px;width:auto}
 .hd-b svg{max-width:none}
 @media (max-width:700px){.hd-b .logo{height:34px}}
@@ -645,7 +645,7 @@ html.ttc-on .adx-s.lens{cursor:none}
 @media (max-width:899px){.adx-c{scroll-padding-inline:clamp(20px,5vw,80px)}}
 .pr-b>p+p,.pr-b>p+.mk-p{margin-top:1em}
 .d2s-1,.d2s-2{align-self:start}
-/* Typographic panel: stands in for a photograph when a category has none of its own (commercial priority framework). */
+/* Typographic panel: stands in for a photograph when a category has none of its own. */
 .tpx{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;width:100%;height:100%;aspect-ratio:3/2;padding:clamp(16px,2.4vw,36px);box-sizing:border-box;background:#0a0a0a repeating-linear-gradient(90deg,transparent 0 calc(100%/12 - 1px),rgba(255,255,255,.05) calc(100%/12 - 1px) calc(100%/12));color:#fff;overflow:hidden}
 .tpx i{display:block;width:34px;height:2px;background:#e10600}
 .tpx{container-type:inline-size}
@@ -656,7 +656,7 @@ html.ttc-on .adx-s.lens{cursor:none}
 @media (min-width:900px){.fmx-c button{gap:12px}.fmx-c button b{flex:none}.fmx-c button span{text-align:right;min-width:0}}
 .cur{display:none!important} /* the shared cursor is replaced by this site's own (cgy.js .ttc); both showed "Explore" at once */
 
-/* ═══════════════ Calgary signature layer (2027.3 creative advancement) ═══════════════
+/* ═══════════════ Calgary signature layer ═══════════════
    Original compositions for Calgary: head office ↔ field viewfinder hero, well-to-head-office journey,
    detail-study viewfinder, layered industrial composition, full-screen data centre plate, technical data
    rails, cinematic page heroes and cross-document page transitions. Black, white and one red. */

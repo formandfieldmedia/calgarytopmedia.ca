@@ -22,6 +22,6 @@ http.createServer((req, res) => {
   if (req.method === 'OPTIONS') { res.writeHead(204, cors); return res.end(); }
   let b = []; req.on('data', (c) => b.push(c)); req.on('end', () => { const raw = Buffer.concat(b).toString('utf8');
     fs.appendFileSync(LOG, JSON.stringify({ t: Date.now(), path: req.url, type: req.headers['content-type'], accept: req.headers.accept, origin: req.headers.origin, body: raw }) + '\n');
-    res.writeHead(200, { ...cors, 'Content-Type': 'application/json' }); res.end('{"ok":true}'); });
+    res.writeHead(200, { ...cors, 'Content-Type': 'application/json' }); res.end('{"ok":true,"status":"accepted"}'); });
 }).listen(EP);
 console.log('ghp', PORT, 'endpoint', EP);

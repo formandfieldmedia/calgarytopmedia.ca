@@ -3,15 +3,14 @@ export const site = {
   name: 'Calgary Top Media',
   short: 'CGY',
   origin: 'https://calgarytopmedia.ca',
-  // Owner to verify before launch: the inbox must exist and receive mail (directive section 18).
+  // Every form, link and message on this website goes to this address.
   email: 'sales@calgarytopmedia.ca',
   tagline: 'Commercial media production in Calgary and across Alberta.',
   tag: 'Creative excellence. Technical precision. Commercial strategy.',
   area: 'Calgary, the Calgary Region and Alberta',
 };
 
-// Fixed photographic slots (library ids). The hero leads with commercial filmmaking (directive 2: advertising and video
-// production first), never another city's skyline.
+// Fixed photographic slots (library ids). The opening shows commercial filmmaking and Calgary itself.
 export const photos = {
   hero: { id: 'y01002', alt: 'Film crew lighting a set before a take' },
 };

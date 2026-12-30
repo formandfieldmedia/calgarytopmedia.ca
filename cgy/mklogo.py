@@ -20,7 +20,7 @@ if __name__ == '__main__':
     l1, l2, track, gap, out = sys.argv[1], sys.argv[2], float(sys.argv[3]), float(sys.argv[4]), sys.argv[5]
     d, w1, w2 = build(l1, l2, track, gap)
     bp = BoundsPen(GS)
-    # red dot after line 2, sized and placed as in the network wordmark
+    # red dot after line 2
     r = 224; cx = w2 + 322; cy = gap - 223
     red = f'M{cx - r:.0f} {cy:.0f}a{r} {r} 0 1 0 {2*r} 0a{r} {r} 0 1 0 {-2*r} 0z'
     W = max(w1, cx + r) + 30

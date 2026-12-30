@@ -1,4 +1,4 @@
-// Advertising services added with the 2027 commercial priority framework: industrial advertising, construction industry
+// Specialist advertising services: industrial advertising, construction industry
 // campaigns, and aerospace and defence communications. English and French.
 export default [
 { slug: 'construction-industry-campaigns', fslug: 'campagnes-industrie-construction', path: 'advertising',

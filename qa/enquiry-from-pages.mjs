@@ -1,4 +1,4 @@
-// New pages' enquiry path in direct-email mode: page CTA → pathway form → preselected type → review → mailto to the sales mailbox.
+// From a page to its detailed form: the link opens the right form, the project type is chosen, and the message goes to the sales mailbox.
 import puppeteer from 'puppeteer-core'; import fs from 'fs';
 const BASE = process.argv[2];
 const cases = [['/services/video-production/', 'Video production'], ['/fr/services/production-video/', 'Production vidéo'], ['/services/aerospace-defence-communications/', 'Defence or aerospace media'], ['/industries/military-defence-aerospace/', null], ['/fr/industries/mines-ressources-naturelles/', null], ['/industries/forestry-wood-products/', null]];

@@ -1,4 +1,4 @@
-// Direct-email mode: fill, review, open email; record the mailto URL requested and the status shown. No network form post may happen.
+// The detailed forms, sent by the visitor's own email: fill, review, open email; record the mailto URL requested and the status shown. No network form post may happen.
 import puppeteer from 'puppeteer-core'; import fs from 'fs';
 const BASE = process.argv[2], cases = JSON.parse(fs.readFileSync(process.argv[3], 'utf8')), out = [];
 const b = await puppeteer.launch({ executablePath: process.env.CHROME || '/usr/bin/google-chrome', args: ['--no-sandbox', '--no-proxy-server'] });
