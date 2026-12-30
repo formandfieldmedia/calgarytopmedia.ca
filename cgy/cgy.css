@@ -678,6 +678,7 @@ html.ttc-on .adx-s.lens{cursor:none}
 /* ── hero: head office ↔ field ── */
 .cgh{position:relative;min-height:100svh;background:#000;color:#fff;overflow:hidden;display:grid;grid-template-rows:1fr auto;isolation:isolate}
 .cgh-s{position:absolute;inset:0;--p:50;touch-action:pan-y}
+@media (min-width:900px){.cgh-s{--p:64}} /* without the script the divider stands clear of the headline */
 .cgh-s figure{position:absolute;inset:0;margin:0}
 .cgh-s img{width:100%;height:100%;object-fit:cover}
 .cgh-f img{filter:brightness(.62) contrast(1.08)}
@@ -998,7 +999,8 @@ html:not(.js) .fmx-5 .fmx-r{display:none}
 .pr-b .pr-a+p{margin-top:1.6em}
 .anc{scroll-margin-top:110px}
 .x-root [id]{scroll-margin-top:96px}
+.x-root .x-wrap{max-width:none} /* on very wide screens the shared sections keep the same left edge as the rest of the site */
 .anc+.x-root{margin-top:var(--sy)}
 .toc+.sq{padding-top:clamp(56px,8vw,120px)}
 .x-root+.fmx{padding-top:clamp(56px,8vw,120px)}
-.x-root .x-enq .x-h2{font-size:clamp(38px,4.8vw,96px)}
+#sc+.tb{margin-top:clamp(56px,8vw,120px)}

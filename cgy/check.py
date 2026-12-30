@@ -87,8 +87,8 @@ for u, h in pages.items():
         five(u, 'the navigation', (re.search(r'<nav class="hd-n".*?</nav>', h, re.S) or [''])[0], lang)
         five(u, 'the menu', (re.search(r'<div class="mn" id="mn".*?<main', h, re.S) or [''])[0], lang)
         five(u, 'the footer', (re.search(r'<footer class="ft".*?</footer>', h, re.S) or [''])[0], lang)
-    # No photograph twice on a page. Index lists carry a second copy of each thumbnail for wide screens.
-    ids = re.findall(r'<img src="/media/calgary/([a-z0-9]+)-\d+\.webp', re.sub(r'<div class="tx-s" aria-hidden="true">.*?</div>', '', main_of(h), flags=re.S))
+    # No photograph twice on a page. Two lists carry a second copy of a picture for another screen width; only one of the two shows.
+    ids = re.findall(r'<img src="/media/calgary/([a-z0-9]+)-\d+\.webp', re.sub(r'<div class="(?:tx-s|x-tx-v)" aria-hidden="true">.*?</div>', '', main_of(h), flags=re.S))
     dup = sorted(set(i for i in ids if ids.count(i) > 1))
     if dup: F.append(f'{u}: photograph repeated on the page {dup}')
 
@@ -174,7 +174,7 @@ for u in ['/industries/' + k + '/' for k in ORDER[2:12]] + ['/services/oilfield-
 
 # ── every file in the folder: nothing from the source, one address, one website ──────────────────────────────────────
 source = re.compile(r"""(['"])[a-z]tm[-:]|\.mjs\b|\blibrary/|PHOTO-GAPS|\bprivate\b.*\bregister\b""" + ''.join(r'|\b' + w + r'\b' for w in PRIVATE), re.I)
-SAMPLE = {'name@company.ca', 'nom@entreprise.ca'}  # examples shown beside the email field
+SAMPLE = {'name@example.com', 'nom@example.com'}  # examples shown beside the email field
 for r, _, fs in os.walk(D):
     for f in fs:
         p = os.path.join(r, f); rel = '/' + os.path.relpath(p, D)

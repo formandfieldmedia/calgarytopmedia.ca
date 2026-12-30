@@ -163,7 +163,7 @@ main{display:block;position:relative}
 .qa{border-top:1px solid var(--ink)}
 .qa>div{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:12px clamp(20px,3vw,48px);padding:24px 0;border-bottom:1px solid var(--line)}
 .qa dt{font:500 12px/1.6 var(--mono);letter-spacing:.1em;text-transform:uppercase}
-.qa dd{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:56ch}.qa dd ul{display:grid;gap:6px}.qa dd li::before{content:"— ";color:var(--red2)}
+.qa dd{font-size:clamp(18px,1.5vw,21px);line-height:1.5;max-width:56ch}.qa dd ul{display:grid;gap:6px}.qa dd li::before{content:"";display:inline-block;width:.8em;height:2px;margin-right:.4em;vertical-align:.28em;background:var(--red2)}
 @media (max-width:760px){.qa>div{grid-template-columns:1fr}}
 .nt{margin:40px var(--gx) 0;border-left:2px solid var(--red);padding:4px 0 4px 18px;max-width:72ch}.nt .mono{margin-bottom:6px;color:var(--red2)}.sq .nt{margin-left:0}
 .faq{padding:var(--sy) var(--gx) 0}.faq h2{margin-bottom:18px;border-top:1px solid var(--ink);padding-top:22px}
@@ -522,7 +522,7 @@ html:not(.js) .cb-ln{stroke-dashoffset:0}html:not(.js) .cb-pt{opacity:1}
 .kg-g a:hover{color:var(--red2);box-shadow:inset 0 -1px 0 var(--red)}
 .bl{display:grid;gap:8px;max-width:72ch;margin:0 0 1.2em}
 .bl li{font-size:clamp(17px,1.3vw,19px);line-height:1.55;padding-left:1.4em;position:relative}
-.bl li::before{content:"—";position:absolute;left:0;color:var(--red2)}
+.bl li::before{content:"";position:absolute;left:0;top:.74em;width:.8em;height:2px;background:var(--red2)}
 .sq>.bl{padding-left:0}
 .atc-r .atc-b h2{scroll-margin-top:90px}
 .atc-r .toc{padding:0 var(--gx);margin:0 0 32px}

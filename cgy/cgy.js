@@ -508,5 +508,13 @@
 (() => {
   const d = document, topic = d.body.dataset.topic || '';
   try { if (topic.startsWith('industry:')) sessionStorage.setItem('tm-k', topic.slice(9)); } catch (e) { /* storage is optional */ }
+  // Links kept from earlier versions of the site name the form in the address (/contact/?path=energy&division=…): open that form, or the
+  // enquiry with the service chosen when it is one of the five.
+  const q = new URLSearchParams(location.search), old = q.get('path') || q.get('topic'), to = old && [...d.querySelectorAll('a[data-path]')].find((a) => a.dataset.path === old);
+  if (to) {
+    const own = { 'video-production': 'video', 'enterprise-web-development': 'web', 'commercial-photography': 'photo', 'commercial-print-production': 'print' }[q.get('division')];
+    addEventListener('pageswap', (e) => { const v = e.viewTransition; if (v) { v.ready.catch(() => {}); v.finished.catch(() => {}); v.skipTransition(); } }); // no page transition between the two
+    q.delete('path'); q.delete('topic'); location.replace(own ? `${location.pathname}?service=${own}#f` : to.getAttribute('href') + (String(q) ? '?' + q : ''));
+  }
   d.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-about]'), m = d.getElementById('q-message'); if (a && m && !m.value.trim()) { m.value = a.dataset.about + '\n'; m.dispatchEvent(new Event('input', { bubbles: true })); } });
 })();
