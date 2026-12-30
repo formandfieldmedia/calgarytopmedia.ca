@@ -270,6 +270,8 @@ function pic(slot, lang, { sizes = '100vw', eager = false, alt, defer = false } 
   return `<picture><source type="image/avif" ${d}srcset="${set('avif')}" sizes="${sizes}"><source type="image/webp" ${d}srcset="${set('webp')}" sizes="${sizes}"><img ${d}src="/media/${m.base}-${big}.webp" sizes="${sizes}" width="${m.w}" height="${m.h}" alt="${esc(alt ?? m.alt[lang])}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" style="background-image:url(data:image/webp;base64,${m.lq})"></picture>`;
 }
 
+// the shared sections stand below the first screen of the home page, so their styles may arrive after it; elsewhere they load first
+const laterCss = (href, home) => (home ? `<link rel="stylesheet" href="${href}" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="${href}"></noscript>` : `<link rel="stylesheet" href="${href}">`);
 function page({ lang, path: p, title, description, crumbs = [], body, jsonld = [], index = true, type = 'WebPage', cls = '', cat, home = false, sp = true, topic = '', core = '' }) {
   const fr = lang === 'fr', T = UI[lang], L = P[lang];
   const U = (k) => R[k][lang];
@@ -303,7 +305,7 @@ ${robots}${hrefl}
 <meta name="theme-color" content="#0a0a0a">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/assets/${fontName}" as="font" type="font/woff2" crossorigin>${home ? `<link rel="preload" as="image" type="image/avif" imagesrcset="${IMG.hero.ws.map((w) => `/media/${IMG.hero.base}-${w}.avif ${w}w`).join(', ')}" imagesizes="${HERO_SIZES}" fetchpriority="high">` : ''}
-${film ? `<link rel="stylesheet" href="/assets/${xcssName}">\n` : ''}<link rel="stylesheet" href="/assets/${cssName}">
+${film ? laterCss(`/assets/${xcssName}`, home) + '\n' : ''}<link rel="stylesheet" href="/assets/${cssName}">
 ${[home ? ORG : null, home ? WEBSITE : null, webpage, ...jsonld].filter(Boolean).map(ld).join('\n')}
 <script src="/assets/${jsName}" defer></script><script src="/assets/${tjsName}" defer></script>${film ? `<script src="/assets/${xjsName}" defer></script>` : ''}
 </head>
