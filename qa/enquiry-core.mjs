@@ -36,4 +36,8 @@ for (const [u, name, key] of cases) {
   if (posts.length) fault.push('posted to ' + posts);
   if (fault.length) bad++; console.log(fault.length ? 'FAULT' : 'ok   ', u, '|', subject, fault.length ? '| ' + fault.join('; ') : ''); await ctx.close();
 }
+// Addresses used by earlier versions of the site still lead to the right form.
+for (const [from, to] of [['/contact/?path=energy&division=oilfield-energy-media', '/contact/energy/?division=oilfield-energy-media'], ['/fr/contact/?path=energy&division=oilfield-energy-media', '/fr/contact/energie/?division=oilfield-energy-media'], ['/contact/?path=advertising&division=video-production', '/contact/?service=video#f'], ['/fr/contact/?path=production&division=enterprise-web-development', '/fr/contact/?service=web#f']]) {
+  const p = await b.newPage(); await p.goto(BASE + from, { waitUntil: 'networkidle0' }); await new Promise((r) => setTimeout(r, 400)); const at = p.url().replace(BASE, ''); if (at !== to) bad++; console.log(at === to ? 'ok   ' : 'FAULT', from, '→', at); await p.close();
+}
 await b.close(); console.log(`${cases.length} enquiries, ${bad} with faults`); process.exit(bad ? 1 : 0);
