@@ -49,6 +49,7 @@ def five(u, where, block, lang, names=True):
 # ── every page: head, headings, links, pictures, ids, words ──────────────────────────────────────────────────────────
 credit = re.compile(r'(illustrative|not our photography|stock photo\w*|photo credits?|crédits? photo|photographe :|photo by|photo:|courtesy of|avec l’aimable autorisation|photographie illustrative|not client work|not our (?:work|photography)|pas de mandats? clients?|visual reference|référence visuelle|concept imagery|imagerie conceptuelle|concept visuali[sz]ation|visualisation conceptuelle|sample project|projet type|mock campaign|placeholder|not taken at this location|library photograph\w*)', re.I)
 ban = re.compile(r'\b(small\w*|petite?s?|1,000\+|10,000\+|lorem|drone|aerial|LiDAR|headquartered|based in|TODO|TBD|boutique|freelanc\w*|calagary|APEGA' + ''.join('|' + w for w in PRIVATE) + r')\b', re.I)
+GUIDE = ('/filming-in-calgary/', '/fr/tourner-a-calgary/')
 titles = {}; descs = {}
 for u, h in pages.items():
     t = re.search(r'<title>(.*?)</title>', h).group(1); d = re.search(r'name="description" content="([^"]*)"', h).group(1)
@@ -62,7 +63,9 @@ for u, h in pages.items():
         try: json.loads(m)
         except Exception as e: F.append(f'{u}: bad JSON-LD {e}')
     txt = plain(h)
-    for m in ban.finditer(txt): F.append(f'{u}: word not used on this site "{m.group(0)}"')
+    for m in ban.finditer(txt):
+        if u in GUIDE and m.group(0).lower() in ('drone', 'drones'): continue  # the guide explains the City's own drone permit; no page offers the service
+        F.append(f'{u}: word not used on this site "{m.group(0)}"')
     for m in credit.finditer(txt): F.append(f'{u}: picture credit or disclaimer "{m.group(0)}"')
     if re.search(r'(?<!\d)(?:\+?1[ .-]?)?\(?\b\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b', html.unescape(txt)): F.append(f'{u}: telephone number published')
     if lang == 'fr' and 'lang="fr-CA"' not in h[:200]: F.append(f'{u}: French page without lang fr-CA')
