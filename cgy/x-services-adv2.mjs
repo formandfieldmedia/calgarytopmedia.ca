@@ -64,7 +64,7 @@ S('out-of-home-advertising', 'publicite-affichage', 'advertising',
     faq: [['Tournez-vous spécialement pour l’affichage?', 'Oui. Le cadrage et la résolution sont planifiés pour le grand format sur le plateau.'], ['L’affichage numérique peut-il être animé?', 'Oui, selon les règles d’animation et de durée de chaque exploitant.'], ['Réservez-vous les panneaux?', 'Non. La réservation des médias reste à vous ou à votre agence.']] }),
 
 S('commercial-photography', 'photographie-commerciale', 'advertising',
-  ['advertising-production', 'product-commercials', 'industrial-photography', 'corporate-photography', 'architectural-photography'], ['product', 'production', 'product', 'production', 'product'],
+  ['advertising-production', 'product-commercials', 'industrial-photography', 'corporate-photography', 'architectural-photography'], ['#y01025', '#y01034', '#y07012', '#s112', '#y01026', '#y06002'],
   { name: 'Photography', ptype: 'Advertising photography', title: 'Commercial Photography in Calgary: Product, Industrial, Executive',
     desc: 'Commercial photography in Calgary: campaign, product, architectural, industrial and executive photography, lit for print as well as for screens.',
     kicker: 'Still images with a commercial job.',

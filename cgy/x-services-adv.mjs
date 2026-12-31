@@ -35,7 +35,7 @@ S('advertising-production', 'production-publicitaire', 'advertising',
     faq: [['Travaillez-vous directement avec les marques ou seulement avec les agences?', 'Les deux. Les marques commandent directement des productions, et les agences font appel à nous comme partenaire de production, en marque blanche au besoin.'], ['Une seule production peut-elle couvrir la télé, les médias sociaux et l’imprimé?', 'Oui, si elle est planifiée ainsi. Les formats, le cadrage et la liste de photos sont convenus avant le tournage, de sorte que chaque version provient des mêmes journées de plateau.'], ['Achetez-vous les médias?', 'Non. Nous produisons la création. La planification, l’achat et le placement des médias restent à la marque ou à son agence, et nous livrons selon leurs spécifications.']] }),
 
 S('video-production', 'production-video', 'advertising',
-  ['advertising-production', 'commercial-cinematography', 'corporate-brand-films', 'industrial-cinematography', 'television-commercials'], ['production', 'product', 'production', 'product', 'production'],
+  ['advertising-production', 'commercial-cinematography', 'corporate-brand-films', 'industrial-cinematography', 'television-commercials'], ['#v221', '#y01017', '#y01041', '#v280', '#y01002', '#y01009'],
   { name: 'Video Production', ptype: 'Video production', title: 'Video Production Company in Calgary',
     desc: 'Cinematic video production in Calgary: commercials, brand and corporate films, industrial and energy films, events and social content, from concept to delivery.',
     kicker: 'Every frame with a purpose.',

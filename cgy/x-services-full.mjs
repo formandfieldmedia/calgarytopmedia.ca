@@ -2,7 +2,7 @@
 export default [
 { slug: 'full-stack-development', fslug: 'developpement-web-full-stack', path: 'production',
   related: ['enterprise-web-development', 'video-production', 'digital-design', 'technical-training-safety-video', 'corporate-communications'],
-  cats: ['#y10004', '#y05004', '#y10024', '#y05007', '#y05034', '#y05010'],
+  cats: ['#y10004', '#y06006', '#y02013', '#y05007', '#y10009', '#y05010'],
   en: { name: 'Full-Stack Development', ptype: 'Enterprise website or digital platform', title: 'Full-Stack Development in Calgary: Portals and Systems',
     desc: 'Full-stack development in Calgary: client portals, review and approval systems, booking, quoting, dashboards and integrations, with source code you own.',
     kicker: 'The working parts behind the page.',

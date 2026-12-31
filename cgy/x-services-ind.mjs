@@ -70,7 +70,7 @@ export default [
 
 { slug: 'enterprise-web-development', fslug: 'developpement-web-entreprise', path: 'production',
   related: ['digital-design', 'brand-identity-graphic-design', 'virtual-tours-floor-plans', 'corporate-enterprise-media'],
-  cats: ['tech', 'corporate', 'tech', 'corporate', 'tech'],
+  cats: ['#y05004', '#y06009', '#y06003', '#y06006', '#y05034', '#y05007'],
   en: { name: 'Web Development', ptype: 'Enterprise website or digital platform', title: 'Web Development in Calgary: Websites and Campaign Pages',
     desc: 'Web development in Calgary: fast, accessible, bilingual websites and campaign pages built to carry film, photography and the enquiries they bring in.',
     kicker: 'Built to carry the work.',
@@ -104,7 +104,7 @@ export default [
 
 { slug: 'commercial-print-production', fslug: 'production-imprimes-commerciaux', path: 'production',
   related: ['brand-identity-graphic-design', 'out-of-home-advertising', 'commercial-photography', 'product-commercials'],
-  cats: ['product', 'product', 'corporate', 'production', 'product'],
+  cats: ['#y06004', '#y05001', '#y05028', '#y05007', '#y05018', '#y05030'],
   en: { name: 'Printing Services', ptype: 'Printing', title: 'Printing Services in Calgary: Reports, Brochures, Displays',
     desc: 'Printing services in Calgary: annual reports, brochures, signage, large-format and trade-show displays, prepared, proofed and managed to delivery.',
     kicker: 'From file to finished piece.',

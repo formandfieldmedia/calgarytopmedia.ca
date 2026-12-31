@@ -1770,7 +1770,7 @@
 "h": 2000,
 "o": "p",
 "c": "construction",
-"alt": "Construction"
+"alt": "Building wrapped in scaffolding"
 },
 {
 "id": "s003",
@@ -2004,7 +2004,7 @@
 "h": 1334,
 "o": "l",
 "c": "infrastructure",
-"alt": "Infrastructure"
+"alt": "Roadway through the steel frame of an arched bridge"
 },
 {
 "id": "s048",
@@ -2085,7 +2085,7 @@
 "h": 1125,
 "o": "l",
 "c": "infrastructure",
-"alt": "Infrastructure"
+"alt": "Concrete road bridge crossing water"
 },
 {
 "id": "s057",
@@ -2211,7 +2211,7 @@
 "h": 1334,
 "o": "l",
 "c": "transport",
-"alt": "Transportation"
+"alt": "Railway platform under a curved glass roof"
 },
 {
 "id": "s071",
