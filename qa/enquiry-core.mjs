@@ -4,7 +4,7 @@
 import puppeteer from 'puppeteer-core';
 const BASE = process.argv[2], MAIL = 'sales@calgarytopmedia.ca';
 const S = [['video', '/services/video-production/', 'Video production', '/fr/services/production-video/', 'Production vidéo'], ['web', '/services/enterprise-web-development/', 'Web development', '/fr/services/developpement-web-entreprise/', 'Développement Web'],
-  ['fullstack', '/services/full-stack-development/', 'Full-stack development', '/fr/services/developpement-web-full-stack/', 'Développement Web full stack'], ['photo', '/services/commercial-photography/', 'Photography', '/fr/services/photographie-commerciale/', 'Photographie'],
+  ['fullstack', '/services/full-stack-development/', 'Full-stack development', '/fr/services/developpement-web-full-stack/', 'Applications Web sur mesure'], ['photo', '/services/commercial-photography/', 'Photography', '/fr/services/photographie-commerciale/', 'Photographie'],
   ['print', '/services/commercial-print-production/', 'Printing services', '/fr/services/production-imprimes-commerciaux/', 'Services d’impression']];
 const cases = [];
 for (const [id, en, ne, fr, nf] of S) cases.push([en, ne], [fr, nf], [`/contact/?service=${id}#f`, ne], [`/fr/contact/?service=${id}#f`, nf]);

@@ -27,7 +27,7 @@ photo_ids = lambda h: list(dict.fromkeys(re.findall(r'/media/calgary/([a-z]\d{3,
 CORE = [
     ('video', '/services/video-production/', 'Video production', '/fr/services/production-video/', 'Production vidéo'),
     ('web', '/services/enterprise-web-development/', 'Web development', '/fr/services/developpement-web-entreprise/', 'Développement Web'),
-    ('fullstack', '/services/full-stack-development/', 'Full-stack development', '/fr/services/developpement-web-full-stack/', 'Développement Web full stack'),
+    ('fullstack', '/services/full-stack-development/', 'Full-stack development', '/fr/services/developpement-web-full-stack/', 'Applications Web sur mesure'),
     ('photo', '/services/commercial-photography/', 'Photography', '/fr/services/photographie-commerciale/', 'Photographie'),
     ('print', '/services/commercial-print-production/', 'Printing services', '/fr/services/production-imprimes-commerciaux/', 'Services d’impression'),
 ]
