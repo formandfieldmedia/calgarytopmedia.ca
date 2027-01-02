@@ -6,7 +6,7 @@
   "type": "module",
   "scripts": {
     "build": "node cgy/build.mjs",
-    "build:docs": "CGY_OUT=docs node cgy/build.mjs && python3 qa/enquiry_origin.py docs",
+    "build:docs": "CGY_OUT=docs node cgy/build.mjs && python3 qa/enquiry_origin.py docs && python3 qa/finish_pages.py docs",
     "check": "python3 cgy/check.py dist-cgy",
     "check:docs": "python3 cgy/check.py docs"
   },
